@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkene - Giáng sinh cùng Thầy Lâm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            chtml: {
+                displayAlign: 'center'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4; /* Christmas Light Green */
+            overflow-x: hidden;
+            /* Disable text selection to make it harder to copy */
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Snowflake Animation */
+        .snowflake {
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial;
+            text-shadow: 0 0 1px #000;
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+        }
+        @keyframes snowflakes-fall {
+            0% { top: -10%; }
+            100% { top: 100%; }
+        }
+        @keyframes snowflakes-shake {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(80px); }
+            100% { transform: translateX(0px); }
+        }
+
+        .page-exit {
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out;
+            pointer-events: none;
+        }
+
+        .active-tab {
+            background-color: #dc2626; /* red-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(220 38 38 / 0.4);
+        }
+
+        .active-mobile-tab {
+            background-color: #fee2e2; /* red-100 */
+            color: #991b1b; /* red-800 */
+            border-left: 4px solid #dc2626;
+        }
+
+        .btn-pill-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.3s ease;
+            border: 2px solid #fde047; /* Gold border */
+        }
+        .btn-pill-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.4);
+        }
+
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-rotate {
+            animation: rotate-slow 10s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 10px; }
+    </style>
+</head>
+<body oncontextmenu="return false;"> <!-- Disable Right Click -->
+
+    <!-- Snowflake Container -->
+    <div id="snow-container"></div>
+
+    <!-- TRANG BÌA (COVER PAGE) -->
+    <div id="cover-page" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-red-600 via-green-800 to-red-900 text-white p-6 text-center">
+        <div class="absolute top-10 left-10 text-6xl opacity-20">🎄</div>
+        <div class="absolute bottom-10 right-10 text-6xl opacity-20">🎁</div>
+        
+        <div class="max-w-3xl space-y-8">
+            <div class="bg-white/10 backdrop-blur-lg p-10 rounded-3xl border border-white/20 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-5 -right-5 text-4xl transform rotate-12">🔔</div>
+                <h2 class="text-2xl font-medium mb-2 uppercase tracking-widest opacity-90 italic">Giáng sinh ấm áp cùng Hóa học</h2>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg text-yellow-300">ALKENE</h1>
+                <div class="h-1 w-32 bg-yellow-400 mx-auto rounded-full mb-6 shadow-glow"></div>
+                <p class="text-xl md:text-2xl font-semibold mb-8">Ông già Noel Hóa học: <span class="text-yellow-200">Thầy Lâm</span></p>
+                <p class="text-lg italic opacity-90 mb-10">"Trong tiết trời se lạnh, hãy để những liên kết đôi sưởi ấm tâm hồn ham học của các em..."</p>
+                <button onclick="startLesson()" class="btn-pill-gradient px-12 py-4 rounded-full text-xl font-bold shadow-xl flex items-center gap-3 mx-auto">
+                    <span>🎅 Bắt đầu học</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="min-h-screen flex flex-col">
+        
+        <!-- HEADER -->
+        <header class="bg-white/90 backdrop-blur-sm shadow-md sticky top-0 z-40 border-b-4 border-red-500">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center text-white font-bold text-2xl shadow-md">⛄</div>
+                    <span class="text-xl font-bold text-green-900">Noel Class - Thầy Lâm</span>
+                </div>
+
+                <nav class="hidden lg:flex space-x-2">
+                    <button onclick="showTab('intro')" id="tab-btn-intro" class="tab-btn px-4 py-2 rounded-lg font-semibold text-red-700 hover:bg-red-50 transition active-tab">🌟 Giới thiệu</button>
+                    <button onclick="showTab('tab1')" id="tab-btn-tab1" class="tab-btn px-4 py-2 rounded-lg font-semibold text-red-700 hover:bg-red-50 transition">🍪 Cấu trúc</button>
+                    <button onclick="showTab('tab2')" id="tab-btn-tab2" class="tab-btn px-4 py-2 rounded-lg font-semibold text-red-700 hover:bg-red-50 transition">❄️ Tính chất</button>
+                    <button onclick="showTab('tab3')" id="tab-btn-tab3" class="tab-btn px-4 py-2 rounded-lg font-semibold text-red-700 hover:bg-red-50 transition">🎁 Ứng dụng</button>
+                    <button onclick="showTab('test')" id="tab-btn-test" class="tab-btn px-4 py-2 rounded-lg font-semibold text-red-700 hover:bg-red-50 transition border-2 border-green-600">📝 Kiểm tra</button>
+                </nav>
+
+                <button id="hamburger-button" class="lg:hidden p-2 text-red-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MOBILE SIDEBAR -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-64 bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 lg:hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-10">
+                    <span class="text-2xl font-bold text-red-600">Lễ hội Menu</span>
+                    <button id="close-menu-button" class="text-gray-500">✕</button>
+                </div>
+                <nav class="flex flex-col space-y-4">
+                    <button onclick="showTab('intro')" id="mobile-tab-btn-intro" class="mobile-tab-btn text-left px-4 py-3 rounded-xl font-medium active-mobile-tab">Giới thiệu</button>
+                    <button onclick="showTab('tab1')" id="mobile-tab-btn-tab1" class="mobile-tab-btn text-left px-4 py-3 rounded-xl font-medium">Cấu trúc</button>
+                    <button onclick="showTab('tab2')" id="mobile-tab-btn-tab2" class="mobile-tab-btn text-left px-4 py-3 rounded-xl font-medium">Tính chất</button>
+                    <button onclick="showTab('tab3')" id="mobile-tab-btn-tab3" class="mobile-tab-btn text-left px-4 py-3 rounded-xl font-medium">Ứng dụng</button>
+                    <button onclick="showTab('test')" id="mobile-tab-btn-test" class="mobile-tab-btn text-left px-4 py-3 rounded-xl font-medium bg-red-100">Kiểm tra</button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <main class="flex-grow max-w-7xl mx-auto w-full p-4 md:p-8">
+            
+            <!-- TAB: INTRO -->
+            <section id="content-intro" class="tab-content space-y-8">
+                <div class="bg-white rounded-3xl p-8 shadow-lg border-2 border-red-100 text-center relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 text-8xl opacity-5">❄️</div>
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-3xl font-bold text-red-800 mb-6">Chào các em, Giáng sinh an lành! 🎅</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed italic">
+                            "Giáng sinh này, thầy không có quà là kẹo ngọt, nhưng thầy có món quà kiến thức về Ethylene. 
+                            Các em biết không, trong những kho chứa trái cây để chuẩn bị cho mùa lễ hội, Ethylene chính là 'ông già Noel' bí mật 
+                            giúp những quả táo, quả hồng khoác lên mình chiếc áo đỏ rực rỡ và ngọt lịm đấy!"
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-green-800 text-white p-6 rounded-2xl shadow-xl border-b-4 border-yellow-500">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">🎄 Mục tiêu lễ hội</h3>
+                        <ul class="list-disc list-inside space-y-2 opacity-90">
+                            <li>Làm quen với "đại gia đình" Alkene.</li>
+                            <li>Khám phá "chiếc thắt nơ" liên kết đôi $C=C$.</li>
+                            <li>Học cách nhận biết Alkene bằng "phép màu" nước Brom.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-600 text-white p-6 rounded-2xl shadow-xl border-b-4 border-yellow-500">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">🎁 Quà tặng từ Thầy</h3>
+                        <p>Đừng để cái lạnh làm nản chí! Hãy coi mỗi phương trình là một mảnh ghép của bức tranh Giáng sinh. Học chăm sẽ có "quà" là điểm 10 rực rỡ nhé!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 1: STRUCTURE -->
+            <section id="content-tab1" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border-l-8 border-red-500">
+                        <h2 class="text-2xl font-bold text-red-800 mb-6">1. Định nghĩa & Cấu trúc</h2>
+                        <div class="bg-red-50 p-6 rounded-2xl mb-6">
+                            <p class="font-bold text-red-900 mb-2">Đặc điểm chính:</p>
+                            <p>Alkene là hydrocarbon không no, mạch hở, chứa một liên kết đôi $C=C$.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-lg"><strong>Công thức tổng quát của "mùa đông":</strong></p>
+                            <div class="text-3xl font-bold text-center p-6 bg-green-900 rounded-xl text-yellow-300 border-2 border-yellow-500 shadow-inner">
+                                $C_nH_{2n}$ ($n \ge 2$)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-lg flex flex-col items-center justify-center min-h-[400px] border-r-8 border-green-600">
+                        <h3 class="text-lg font-bold text-green-800 mb-4">Mô phỏng Phân tử "Tuần lộc" Ethylene</h3>
+                        <div class="w-full h-64 flex items-center justify-center">
+                            <svg viewBox="0 0 200 200" class="w-48 h-48 animate-rotate">
+                                <!-- Double Bond - Red/Green style -->
+                                <line x1="70" y1="95" x2="130" y2="95" stroke="#166534" stroke-width="8" />
+                                <line x1="70" y1="105" x2="130" y2="105" stroke="#dc2626" stroke-width="8" />
+                                <circle cx="70" cy="100" r="22" fill="#374151" stroke="#facc15" stroke-width="2"/>
+                                <circle cx="130" cy="100" r="22" fill="#374151" stroke="#facc15" stroke-width="2"/>
+                                <!-- Hydrogens as little snowballs -->
+                                <circle cx="40" cy="70" r="12" fill="#fff" stroke="#cbd5e1" />
+                                <circle cx="40" cy="130" r="12" fill="#fff" stroke="#cbd5e1" />
+                                <circle cx="160" cy="70" r="12" fill="#fff" stroke="#cbd5e1" />
+                                <circle cx="160" cy="130" r="12" fill="#fff" stroke="#cbd5e1" />
+                            </svg>
+                        </div>
+                        <p class="mt-4 text-center text-sm text-gray-500 italic">Liên kết đôi giống như hai bàn tay nắm chặt, nhưng một bàn tay rất dễ buông ra để đón "quà" cộng!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PROPERTIES -->
+            <section id="content-tab2" class="tab-content hidden space-y-8">
+                <div class="bg-white p-8 rounded-3xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-red-800 mb-6">2. Phép màu Hóa học (Tính chất)</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <div class="space-y-6">
+                            <div class="bg-green-50 p-6 rounded-2xl border-l-4 border-green-600">
+                                <h3 class="font-bold text-green-900 mb-3 underline">Phản ứng Cộng - "Mở quà"</h3>
+                                <p class="text-gray-700 mb-4">Mất màu nước Brom là cách nhanh nhất để biết đó có phải Alkene không.</p>
+                                <div class="bg-red-800 text-white p-4 rounded-xl shadow-inner font-mono text-sm">
+                                    $C_2H_4 + Br_2 \rightarrow C_2H_4Br_2$
+                                    <br>
+                                    <span class="text-yellow-300">Nâu đỏ</span> $\rightarrow$ <span class="text-white">Không màu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-3xl p-6 flex flex-col items-center border-2 border-red-100">
+                            <h3 class="text-lg font-bold text-red-600 mb-4">Thí nghiệm: Nước Brom & Tuyết rơi</h3>
+                            <div id="bromine-test" class="relative w-full h-64 bg-white rounded-2xl shadow-inner flex items-center justify-center overflow-hidden">
+                                <svg width="200" height="200" viewBox="0 0 200 200">
+                                    <rect x="85" y="40" width="30" height="120" rx="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+                                    <rect id="bromine-liquid" x="87" y="100" width="26" height="58" rx="13" fill="#991b1b" opacity="0.9" />
+                                    <g id="gas-bubbles"></g>
+                                </svg>
+                                <div class="absolute bottom-4">
+                                    <button onclick="startBromineTest()" class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition shadow-lg font-bold">🎄 Thử nghiệm</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: APP & PREP -->
+            <section id="content-tab3" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border-t-8 border-red-500">
+                        <h2 class="text-2xl font-bold text-red-800 mb-6">3. Điều chế & Ứng dụng</h2>
+                        <p class="mb-4">"Nấu" Ethylene từ rượu ethyl cho mùa đông ấm:</p>
+                        <div class="bg-green-50 p-4 rounded-xl text-center font-bold text-green-900 border border-green-200">
+                            $C_2H_5OH \xrightarrow[170^oC]{H_2SO_4} C_2H_4 + H_2O$
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border-t-8 border-green-600">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-red-50 rounded-2xl text-center">
+                                <div class="text-3xl mb-2">🍎</div>
+                                <p class="font-bold text-red-800">Làm chín quả</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-2xl text-center">
+                                <div class="text-3xl mb-2">🎁</div>
+                                <p class="font-bold text-green-800">Nhựa PE gói quà</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: TEST -->
+            <section id="content-test" class="tab-content hidden h-[80vh]">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden h-full border-8 border-red-600">
+                    <div class="p-4 bg-red-700 text-white flex justify-between items-center">
+                        <h2 class="text-xl font-bold">❄️ THỬ THÁCH GIÁNG SINH</h2>
+                        <span class="bg-yellow-400 text-red-900 px-3 py-1 rounded-full text-xs font-bold uppercase">Mức độ: Vui vẻ</span>
+                    </div>
+                    <!-- Link bài kiểm tra mới được cập nhật tại đây -->
+                    <iframe src="https://thaylamphysics.github.io/testchem9-20251223/" class="w-full h-full border-none"></iframe>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PROTECTION SCRIPT -->
+    <script>
+        // Disable Keyboard Shortcuts (F12, Ctrl+U, Ctrl+Shift+I)
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123) { // F12
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { // Ctrl+Shift+I
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { // Ctrl+Shift+C
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { // Ctrl+Shift+J
+                return false;
+            }
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { // Ctrl+U
+                return false;
+            }
+        };
+
+        // Console warning
+        console.log("%cDừng lại!", "color: red; font-size: 50px; font-weight: bold;");
+        console.log("%cĐây là tính năng trình duyệt dành cho các nhà phát triển. Vui lòng không sao chép mã nguồn tại đây.", "font-size: 20px;");
+    </script>
+
+    <!-- MAIN SCRIPTS -->
+    <script>
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const icons = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 30; i++) {
+                const snow = document.createElement('div');
+                snow.className = 'snowflake';
+                snow.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                snow.style.left = Math.random() * 100 + 'vw';
+                snow.style.animationDuration = (Math.random() * 10 + 5) + 's, ' + (Math.random() * 3 + 2) + 's';
+                snow.style.animationDelay = Math.random() * 5 + 's';
+                snow.style.opacity = Math.random();
+                container.appendChild(snow);
+            }
+        }
+
+        function startLesson() {
+            const cover = document.getElementById('cover-page');
+            cover.classList.add('page-exit');
+            setTimeout(() => {
+                cover.style.display = 'none';
+                document.body.classList.remove('overflow-hidden');
+            }, 700);
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+            const btn = document.getElementById('tab-btn-' + tabId);
+            if(btn) btn.classList.add('active-tab');
+            document.querySelectorAll('.mobile-tab-btn').forEach(b => b.classList.remove('active-mobile-tab'));
+            const mBtn = document.getElementById('mobile-tab-btn-' + tabId);
+            if(mBtn) mBtn.classList.add('active-mobile-tab');
+            toggleMobileMenu(false);
+            if (window.MathJax) MathJax.typesetPromise();
+        }
+
+        function toggleMobileMenu(show) {
+            const menu = document.getElementById('mobile-menu');
+            if (show) menu.classList.remove('-translate-x-full');
+            else menu.classList.add('-translate-x-full');
+        }
+
+        document.getElementById('hamburger-button').onclick = () => toggleMobileMenu(true);
+        document.getElementById('close-menu-button').onclick = () => toggleMobileMenu(false);
+
+        function startBromineTest() {
+            const liquid = document.getElementById('bromine-liquid');
+            const bubblesContainer = document.getElementById('gas-bubbles');
+            liquid.style.transition = "fill 3s ease";
+            liquid.style.fill = "#f1f5f9";
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    c.setAttribute("cx", 90 + Math.random() * 20);
+                    c.setAttribute("cy", "160");
+                    c.setAttribute("r", "2");
+                    c.setAttribute("fill", "#dc2626");
+                    const anim = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                    anim.setAttribute("attributeName", "cy");
+                    anim.setAttribute("from", "160");
+                    anim.setAttribute("to", "100");
+                    anim.setAttribute("dur", "1.5s");
+                    c.appendChild(anim);
+                    bubblesContainer.appendChild(c);
+                    setTimeout(() => c.remove(), 1500);
+                }, i * 150);
+            }
+        }
+
+        window.onload = () => {
+            createSnowflakes();
+            window.scrollTo(0,0);
+        };
+    </script>
+</body>
+</html>
